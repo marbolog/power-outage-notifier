@@ -1,0 +1,18 @@
+[Unit]
+Description=Power Outage Notifier
+# Wait for the network to be online so the startup email can actually be sent.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/power-monitor/power_monitor.py
+Restart=always
+RestartSec=10
+Environment=POWER_MONITOR_CONFIG=/etc/power-monitor/config.json
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

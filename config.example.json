@@ -1,0 +1,15 @@
+{
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": 587,
+  "smtp_starttls": true,
+  "smtp_user": "your@gmail.com",
+  "smtp_password": "your-app-password",
+  "from_address": "your@gmail.com",
+  "to_address": "notify@example.com",
+
+  "heartbeat_interval_seconds": 30,
+  "outage_threshold_seconds": 120,
+  "under_voltage_notify_cooldown_seconds": 300,
+
+  "state_file": "/var/lib/power-monitor/state.json"
+}
